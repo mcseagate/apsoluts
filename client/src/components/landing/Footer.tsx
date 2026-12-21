@@ -78,6 +78,14 @@ const Footer = () => {
               ))}
               <li>
                 <Link
+                  to="/web-app-landing"
+                  className="text-muted-foreground hover:text-foreground transition-colors text-sm tracking-wide"
+                >
+                  App Development
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/apps"
                   className="text-muted-foreground hover:text-foreground transition-colors text-sm tracking-wide"
                 >

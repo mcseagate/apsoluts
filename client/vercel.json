@@ -115,6 +115,36 @@
   ],
   "redirects": [
     {
+      "source": "/apps/",
+      "destination": "/apps",
+      "permanent": true
+    },
+    {
+      "source": "/pricing/",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/quote/",
+      "destination": "/quote",
+      "permanent": true
+    },
+    {
+      "source": "/web-app-landing/",
+      "destination": "/web-app-landing",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy/",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-service/",
+      "destination": "/terms-of-service",
+      "permanent": true
+    },
+    {
       "source": "/ascendflare/:doc(privacy|terms|support|store)",
       "destination": "/ascendflare/:doc/",
       "permanent": true
