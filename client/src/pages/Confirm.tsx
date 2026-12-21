@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
@@ -14,19 +14,6 @@ type State = "idle" | "working" | "done" | "invalid" | "error";
 export default function Confirm() {
   const [token] = useState(() => window.location.hash.replace(/^#/, ""));
   const [state, setState] = useState<State>(token ? "idle" : "invalid");
-
-  useEffect(() => {
-    const previous = document.title;
-    document.title = "Confirm subscription | Apex Root Solutions";
-    const meta = document.createElement("meta");
-    meta.name = "robots";
-    meta.content = "noindex, nofollow";
-    document.head.appendChild(meta);
-    return () => {
-      document.title = previous;
-      meta.remove();
-    };
-  }, []);
 
   const confirm = async () => {
     setState("working");

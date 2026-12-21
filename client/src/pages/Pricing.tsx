@@ -427,14 +427,6 @@ const Pricing = () => {
   const [points, setPoints] = useState<Record<string, number>>({});
   const tOf = (id: string) => points[id] ?? DEFAULT_T;
 
-  useEffect(() => {
-    const previous = document.title;
-    document.title = "Pricing | Apex Root Solutions";
-    return () => {
-      document.title = previous;
-    };
-  }, []);
-
   const chosen = useMemo(() => services.filter((s) => picked[s.id]), [picked]);
 
   // Call-us services are listed in the estimate but add nothing to the sum.

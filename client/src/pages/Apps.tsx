@@ -104,11 +104,6 @@ const Apps = () => {
 
   useEffect(() => {
     setPlatform(detectPlatform());
-    const previous = document.title;
-    document.title = "Our Apps | Apex Root Solutions";
-    return () => {
-      document.title = previous;
-    };
   }, []);
 
   const intro =

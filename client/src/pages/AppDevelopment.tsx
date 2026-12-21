@@ -12,8 +12,6 @@ import {
   WHATSAPP_DISPLAY,
   whatsappUrl,
 } from "@/data/contact";
-import { appDevelopmentSeo } from "@/data/seo";
-import { useSeo } from "@/lib/useSeo";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -115,7 +113,6 @@ const Section = ({ id, label, title, children }: { id: string; label: string; ti
 );
 
 const AppDevelopment = () => {
-  useSeo(appDevelopmentSeo);
   // Keeps whatever campaign parameters the visitor arrived with (utm_*, fbclid and
   // so on) on the links into the rest of the site. Nothing is stored or sent from here.
   const { search } = useLocation();

@@ -68,12 +68,12 @@ const Footer = () => {
             <ul className="space-y-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <button
-                    onClick={() => scrollTo(link.href)}
+                  <a
+                    href={link.href} onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
                     className="text-muted-foreground hover:text-foreground transition-colors text-sm tracking-wide"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
               <li>

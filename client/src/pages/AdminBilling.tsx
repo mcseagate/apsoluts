@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, CheckCircle2, LogOut } from "lucide-react";
@@ -51,11 +51,6 @@ export default function AdminBilling() {
   const [tab, setTab] = useState("requests");
   const [panel, setPanel] = useState<{ kind: "project" | "invoice"; id: string } | null>(null);
 
-  useEffect(() => {
-    const previous = document.title;
-    document.title = "Billing | Apex Root Solutions";
-    return () => { document.title = previous; };
-  }, []);
 
   return (
     <AdminGate>

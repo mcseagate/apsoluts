@@ -53,23 +53,23 @@ const Navbar = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="flex items-center justify-between h-16 lg:h-20">
-            <button
-              onClick={() => scrollTo("#home")}
+            <a
+              href="#home" onClick={(e) => { e.preventDefault(); scrollTo("#home"); }}
               className="flex shrink-0 items-center gap-3 whitespace-nowrap font-display text-xl tracking-[0.2em] text-foreground"
             >
               <img src="/apex-logo.png" alt="Apex Root Logo" className="h-9 w-9 object-contain" />
               APEX ROOT
-            </button>
+            </a>
 
             <div className="hidden lg:flex items-center gap-6 xl:gap-10">
               {navLinks.map((link) => (
-                <button
+                <a
                   key={link.href}
-                  onClick={() => scrollTo(link.href)}
+                  href={link.href} onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
                   className="nav-link whitespace-nowrap text-[11px] tracking-[0.18em] uppercase text-muted-foreground hover:text-foreground transition-colors duration-300"
                 >
                   {link.label}
-                </button>
+                </a>
               ))}
               <Link
                 to="/apps"
@@ -109,12 +109,12 @@ const Navbar = () => {
                   Dashboard
                 </Link>
               ) : (
-                <button
-                  onClick={() => scrollTo("#contact")}
-                  className="text-[11px] tracking-[0.15em] uppercase border border-foreground/40 text-foreground px-5 py-2.5 hover:bg-foreground hover:text-background transition-all duration-300"
+                <a
+                  href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("#contact"); }}
+                  className="inline-block text-[11px] tracking-[0.15em] uppercase border border-foreground/40 text-foreground px-5 py-2.5 hover:bg-foreground hover:text-background transition-all duration-300"
                 >
                   Get Started
-                </button>
+                </a>
               )}
             </div>
 
@@ -137,14 +137,14 @@ const Navbar = () => {
       >
         <div className="flex flex-col items-center gap-10">
           {navLinks.map((link, i) => (
-            <button
+            <a
               key={link.href}
-              onClick={() => scrollTo(link.href)}
+              href={link.href} onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
               className="font-display text-3xl sm:text-4xl tracking-[0.15em] text-foreground hover:text-muted-foreground transition-colors"
               style={{ transitionDelay: `${i * 40}ms` }}
             >
               {link.label.toUpperCase()}
-            </button>
+            </a>
           ))}
           <Link
             to="/apps"
@@ -176,12 +176,12 @@ const Navbar = () => {
                 Dashboard
               </Link>
             ) : (
-              <button
-                onClick={() => scrollTo("#contact")}
-                className="text-[11px] tracking-[0.2em] uppercase border border-foreground text-foreground px-6 py-3 hover:bg-foreground hover:text-background transition-all"
+              <a
+                href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("#contact"); }}
+                className="inline-block text-[11px] tracking-[0.2em] uppercase border border-foreground text-foreground px-6 py-3 hover:bg-foreground hover:text-background transition-all"
               >
                 Get Started
-              </button>
+              </a>
             )}
           </div>
         </div>
