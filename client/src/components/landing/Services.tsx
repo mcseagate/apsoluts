@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Spotlight from "@/components/fx/Spotlight";
 import { windowsTech } from "@/data/pricing";
@@ -103,10 +104,18 @@ const Services = () => {
               <span className="text-outline">SERVICES</span>
             </h2>
           </div>
-          <p className="text-muted-foreground max-w-xs text-sm leading-relaxed">
-            Full-stack digital solutions — from mobile and Windows apps to
-            websites, strategy, design, and beyond.
-          </p>
+          <div className="max-w-xs">
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Full-stack digital solutions — from mobile and Windows apps to
+              websites, strategy, design, and beyond.
+            </p>
+            <Link
+              to="/web-app-landing"
+              className="mt-5 inline-block border-b border-accent pb-1 text-[11px] font-medium uppercase tracking-[0.2em] text-accent transition-colors hover:text-foreground"
+            >
+              See how we build web, mobile &amp; Windows apps
+            </Link>
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border">

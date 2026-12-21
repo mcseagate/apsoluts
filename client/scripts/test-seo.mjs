@@ -76,3 +76,22 @@ test("no catch-all rewrite to index.html, so unknown paths get a real 404", () =
   }
   assert.ok(fs.existsSync(dist("404.html")), "dist/404.html is missing");
 });
+
+test("home and pricing link to the development landing page in their HTML", () => {
+  for (const p of ["/", "/pricing"]) {
+    const html = fs.readFileSync(p === "/" ? dist("index.html") : dist(p, "index.html"), "utf8");
+    assert.match(html, /<a [^>]*href="\/web-app-landing"/, `${p} has no link to /web-app-landing`);
+  }
+});
+
+test("public routes redirect their trailing-slash twin to the canonical path", () => {
+  for (const f of ["vercel.json", path.join("..", "vercel.json")]) {
+    const redirects = JSON.parse(fs.readFileSync(path.join(root, f), "utf8")).redirects;
+    const indexable = [...fs.readFileSync(dist("sitemap.xml"), "utf8").matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+    for (const p of indexable) {
+      if (p === "/") continue;
+      const r = redirects.find((x) => x.source === `${p}/`);
+      assert.ok(r && r.destination === p && r.permanent, `${f}: ${p}/ does not redirect to ${p}`);
+    }
+  }
+});

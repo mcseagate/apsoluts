@@ -504,6 +504,12 @@ const Pricing = () => {
             </Link>
             <div className="flex items-center gap-6">
               <Link
+                to="/web-app-landing"
+                className="hidden text-[10px] uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-foreground sm:inline"
+              >
+                App Development
+              </Link>
+              <Link
                 to="/apps"
                 className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-foreground"
               >
@@ -547,7 +553,14 @@ const Pricing = () => {
             </motion.h1>
             <p className="max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
               Every project is scoped on its own, but most land inside the ranges below. Pick the work you need,
-              watch the total add up, then tell us about it.
+              watch the total add up, then tell us about it. Not sure what you need yet? See{" "}
+              <Link
+                to="/web-app-landing"
+                className="text-foreground underline decoration-accent underline-offset-4 transition-colors hover:text-accent"
+              >
+                how we build web, mobile and Windows apps
+              </Link>
+              .
             </p>
 
             <dl className="mt-14 grid max-w-3xl grid-cols-1 border border-border bg-background/60 backdrop-blur-sm sm:grid-cols-3">
