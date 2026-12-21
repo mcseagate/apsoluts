@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -31,11 +31,6 @@ const Quote = () => {
   const shownAt = useRef(Date.now());
   const { register, handleSubmit, formState: { errors } } = useForm<QuoteForm>({ resolver: zodResolver(schema), defaultValues: { offerCode: (params.get("offer") ?? "").slice(0, 40) } });
 
-  useEffect(() => {
-    const previous = document.title;
-    document.title = "Request a Quote | Apex Root Solutions";
-    return () => { document.title = previous; };
-  }, []);
 
   const mutation = useMutation({
     mutationFn: (data: QuoteForm & { website: string }) =>

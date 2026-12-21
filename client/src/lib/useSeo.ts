@@ -1,56 +1,58 @@
 import { useEffect } from "react";
-import { SHARE_IMAGE, SITE_NAME, canonicalUrl, type PageSeo } from "@/data/seo";
+import { useLocation } from "react-router-dom";
+import { SHARE_IMAGE, SITE_NAME, canonicalUrl, routeFor, type PageSeo } from "@/data/seo";
 
-// Sets the page's title, description, canonical link and social tags while it is
-// mounted, and puts back what was there before when it unmounts. The static copy of
-// these tags that crawlers read is written at build time from the same data.
-export function useSeo(page: PageSeo) {
-  useEffect(() => {
-    const url = canonicalUrl(page);
-    const previousTitle = document.title;
-    document.title = page.title;
+const upsertMeta = (attr: "name" | "property", key: string, content: string) => {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute("content", content);
+};
 
-    const restore: (() => void)[] = [];
-    const setMeta = (attr: "name" | "property", key: string, content: string) => {
-      let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-      const created = !el;
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      const before = el.getAttribute("content");
-      el.setAttribute("content", content);
-      restore.push(() => (created ? el!.remove() : el!.setAttribute("content", before ?? "")));
-    };
+const removeTag = (selector: string) => document.head.querySelector(selector)?.remove();
 
-    setMeta("name", "description", page.description);
-    setMeta("property", "og:site_name", SITE_NAME);
-    setMeta("property", "og:title", page.title);
-    setMeta("property", "og:description", page.description);
-    setMeta("property", "og:type", "website");
-    setMeta("property", "og:url", url);
-    setMeta("property", "og:image", SHARE_IMAGE);
-    setMeta("name", "twitter:card", "summary_large_image");
-    setMeta("name", "twitter:title", page.title);
-    setMeta("name", "twitter:description", page.description);
-    setMeta("name", "twitter:image", SHARE_IMAGE);
+// Sets the page's title, description, canonical or robots tag, and social tags. The
+// static copy of these tags that crawlers read is written at build time from the same
+// data, so this only has to keep them right as the visitor navigates. It sets values
+// rather than restoring old ones: the next route sets its own.
+export function applySeo(page: PageSeo) {
+  const url = canonicalUrl(page);
+  document.title = page.title;
+  upsertMeta("name", "description", page.description);
+  upsertMeta("property", "og:site_name", SITE_NAME);
+  upsertMeta("property", "og:title", page.title);
+  upsertMeta("property", "og:description", page.description);
+  upsertMeta("property", "og:type", "website");
+  upsertMeta("property", "og:url", url);
+  upsertMeta("property", "og:image", SHARE_IMAGE);
+  upsertMeta("name", "twitter:card", "summary_large_image");
+  upsertMeta("name", "twitter:title", page.title);
+  upsertMeta("name", "twitter:description", page.description);
+  upsertMeta("name", "twitter:image", SHARE_IMAGE);
 
+  if (page.indexable) {
+    removeTag('meta[name="robots"]');
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const linkCreated = !link;
-    const linkBefore = link?.getAttribute("href") ?? "";
     if (!link) {
       link = document.createElement("link");
       link.rel = "canonical";
       document.head.appendChild(link);
     }
     link.href = url;
+  } else {
+    removeTag('link[rel="canonical"]');
+    upsertMeta("name", "robots", "noindex, nofollow");
+  }
+}
 
-    return () => {
-      document.title = previousTitle;
-      restore.forEach((fn) => fn());
-      if (linkCreated) link!.remove();
-      else link!.setAttribute("href", linkBefore);
-    };
-  }, [page]);
+// Mounted once inside the router: looks up the current path in the route list
+// (src/data/seo.ts) and applies its metadata, so no page has to set its own title.
+export function useRouteSeo() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    applySeo(routeFor(pathname));
+  }, [pathname]);
 }

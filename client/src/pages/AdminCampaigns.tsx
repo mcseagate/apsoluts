@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -131,11 +131,6 @@ function Content() {
 }
 
 export default function AdminCampaigns() {
-  useEffect(() => {
-    const previous = document.title;
-    document.title = "Campaigns | Apex Root Solutions";
-    return () => { document.title = previous; };
-  }, []);
   return (
     <AdminGate>
       {(signOut) => (

@@ -6,11 +6,12 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node --test scripts/test-seo.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:price": "node --test scripts/test-price.mjs"
+    "test:price": "node --test scripts/test-price.mjs",
+    "test:seo": "node --test scripts/test-seo.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

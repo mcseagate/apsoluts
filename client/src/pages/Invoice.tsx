@@ -32,23 +32,13 @@ export default function Invoice() {
   const [polling, setPolling] = useState(returned === "success");
 
   useEffect(() => {
-    const previous = document.title;
-    document.title = "Invoice | Apex Root Solutions";
-    // Keep this page out of search results and stop the link leaking in referrers.
-    const tags = [
-      ["robots", "noindex, nofollow"],
-      ["referrer", "no-referrer"],
-    ].map(([name, content]) => {
-      const m = document.createElement("meta");
-      m.name = name;
-      m.content = content;
-      document.head.appendChild(m);
-      return m;
-    });
-    return () => {
-      document.title = previous;
-      tags.forEach((m) => m.remove());
-    };
+    // Stop the token link leaking in referrers. (noindex comes from the route list in
+    // src/data/seo.ts, applied by useRouteSeo.)
+    const m = document.createElement("meta");
+    m.name = "referrer";
+    m.content = "no-referrer";
+    document.head.appendChild(m);
+    return () => m.remove();
   }, []);
 
   const fetchInvoice = useCallback(async () => {

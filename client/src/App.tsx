@@ -19,17 +19,18 @@ import AdminBilling from "./pages/AdminBilling";
 import SiteEffects from "./components/fx/SiteEffects";
 import CommandPalette from "./components/fx/CommandPalette";
 import NotFound from "./pages/NotFound";
+import { useRouteSeo } from "./lib/useSeo";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <SiteEffects />
-        <CommandPalette />
+// Everything inside a router. The browser wraps it in BrowserRouter (App below); the
+// build's prerender wraps it in StaticRouter (entry-server.tsx).
+export const AppRoutes = () => {
+  useRouteSeo();
+  return (
+    <>
+      <SiteEffects />
+      <CommandPalette />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/apps" element={<Apps />} />
@@ -47,6 +48,17 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+    </>
+  );
+};
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <AppRoutes />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

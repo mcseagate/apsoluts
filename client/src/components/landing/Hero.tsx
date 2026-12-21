@@ -49,7 +49,7 @@ const Hero = () => {
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background" />
 
       <div className="relative z-10 text-center px-6 max-w-6xl mx-auto">
-        <motion.p
+        <motion.h1
           initial={{ opacity: 0, letterSpacing: "0.6em" }}
           animate={{ opacity: 1, letterSpacing: "0.35em" }}
           transition={{ duration: 1.2, ease: "easeOut" }}
@@ -58,9 +58,9 @@ const Hero = () => {
           <span aria-hidden className="h-px w-8 bg-accent" />
           Mobile, Web and Windows Development · Cedar Hill, TX
           <span aria-hidden className="h-px w-8 bg-accent" />
-        </motion.p>
+        </motion.h1>
 
-        <h1
+        <p
           className="font-display leading-[0.95] tracking-wide"
           style={{ fontSize: "clamp(2.5rem, 13vw, 11rem)" }}
         >
@@ -76,7 +76,7 @@ const Hero = () => {
               </motion.span>
             </span>
           ))}
-        </h1>
+        </p>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -93,22 +93,22 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 1 }}
           className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
-          <button
-            onClick={() => scrollTo("#contact")}
-            className="group relative w-full overflow-hidden bg-accent px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-accent-foreground shadow-[0_0_40px_-8px_hsl(var(--accent))] transition-all duration-300 hover:shadow-[0_0_60px_-4px_hsl(var(--accent))] sm:w-auto sm:px-10 sm:py-3.5"
+          <a
+            href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("#contact"); }}
+            className="group relative block w-full overflow-hidden text-center bg-accent px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-accent-foreground shadow-[0_0_40px_-8px_hsl(var(--accent))] transition-all duration-300 hover:shadow-[0_0_60px_-4px_hsl(var(--accent))] sm:w-auto sm:px-10 sm:py-3.5"
           >
             <span className="relative z-10">Free Consultation</span>
             <span
               aria-hidden
               className="absolute inset-0 -translate-x-full bg-foreground/15 transition-transform duration-500 group-hover:translate-x-0"
             />
-          </button>
-          <button
-            onClick={() => scrollTo("#services")}
-            className="w-full border border-foreground/35 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10 sm:w-auto sm:px-10 sm:py-3.5"
+          </a>
+          <a
+            href="#services" onClick={(e) => { e.preventDefault(); scrollTo("#services"); }}
+            className="block w-full text-center border border-foreground/35 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10 sm:w-auto sm:px-10 sm:py-3.5"
           >
             Our Services
-          </button>
+          </a>
         </motion.div>
 
         <motion.button
