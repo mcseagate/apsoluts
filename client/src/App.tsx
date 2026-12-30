@@ -20,6 +20,7 @@ import SiteEffects from "./components/fx/SiteEffects";
 import CommandPalette from "./components/fx/CommandPalette";
 import NotFound from "./pages/NotFound";
 import { useRouteSeo } from "./lib/useSeo";
+import { useVibePixel } from "./lib/useVibePixel";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const queryClient = new QueryClient();
 // build's prerender wraps it in StaticRouter (entry-server.tsx).
 export const AppRoutes = () => {
   useRouteSeo();
+  useVibePixel();
   return (
     <>
       <SiteEffects />
