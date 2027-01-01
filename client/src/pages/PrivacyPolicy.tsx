@@ -41,7 +41,7 @@ const PrivacyPolicy = () => {
             POLICY
           </h1>
           <p className="text-muted-foreground text-sm">
-            Effective Date: June 1, 2025 &nbsp;·&nbsp; Last Updated: June 1, 2026
+            Effective Date: June 1, 2025 &nbsp;·&nbsp; Last Updated: December 30, 2026
           </p>
         </div>
 
@@ -131,7 +131,10 @@ const PrivacyPolicy = () => {
           <Section title="4. How We Share Your Information">
             <p>
               We do not sell, rent, or trade your personal information to third parties for
-              their marketing purposes.
+              their marketing purposes. We do use an advertising pixel from an outside company to
+              measure and target our own ads, described in Section 7. Some US state laws treat this as
+              "sharing" personal information or as targeted advertising, and you can opt out as
+              explained there.
             </p>
             <p className="mt-3">
               We may share your information only in the following limited circumstances:
@@ -226,6 +229,21 @@ const PrivacyPolicy = () => {
                 understand how visitors use our site so we can improve it.
               </li>
             </ul>
+            <p className="font-medium text-foreground mt-4">Advertising pixel</p>
+            <p className="mt-2">
+              We advertise on streaming TV through Vibe (vibe.co). Our public pages load Vibe's
+              pixel, which tells Vibe that a page was visited. Vibe receives technical information
+              about the visit, such as your IP address, browser and device details and the page
+              address, and may use cookies or similar technologies. We and Vibe use this to see
+              whether our ads led to visits and to decide who sees our ads. Vibe handles the
+              information under its own privacy policy.
+            </p>
+            <p className="mt-3">
+              To opt out, turn on Global Privacy Control in your browser or a privacy extension: our
+              site then does not load the pixel. You can also block it with a content blocker. The
+              pixel is not used on our invoice, email confirmation, unsubscribe or administration
+              pages.
+            </p>
             <p className="mt-3">
               You can control cookie settings through your browser preferences. Disabling cookies
               may affect some functionality of our Services.

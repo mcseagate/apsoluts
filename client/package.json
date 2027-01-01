@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test:price": "node --test scripts/test-price.mjs",
-    "test:seo": "node --test scripts/test-seo.mjs"
+    "test:seo": "node --test scripts/test-seo.mjs",
+    "test:pixel": "node --test scripts/test-pixel.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
