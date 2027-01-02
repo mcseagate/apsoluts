@@ -14,7 +14,7 @@
 
 export const SITE_ORIGIN = "https://www.apsoluts.com";
 export const SITE_NAME = "Apex Root Solutions LLC";
-export const SHARE_IMAGE = `${SITE_ORIGIN}/og-base.png`;
+export const SHARE_IMAGE = `${SITE_ORIGIN}/share-card.png`;
 
 export interface PageSeo {
   /** Route path, no trailing slash ("/" for the home page). */
